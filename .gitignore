@@ -4,14 +4,12 @@ config*.json
 *.sqlite-shm
 *.sqlite-wal
 logfile.txt
+# user_data/* (replaced with better rules below)
+!user_data/
 user_data/*
-!user_data/strategy/sample_strategy.py
-!user_data/notebooks
-!user_data/models
-!user_data/freqaimodels
-user_data/freqaimodels/*
-user_data/models/*
-user_data/notebooks/*
+!user_data/strategies/
+!user_data/strategies/*.py
+!user_data/strategies/*.json
 freqtrade-plot.html
 freqtrade-profit-plot.html
 freqtrade/rpc/api_server/ui/*
@@ -116,3 +114,7 @@ target/
 !config_examples/config_freqai.example.json
 
 docker-compose-*.yml
+
+# Allow tracking of custom strategies
+!user_data/strategies/*.py
+!user_data/strategies/*.json
